@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三笠館 Instagram 投稿コンテンツマトリクス</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+:root{
+  --ink:#1a1510;--parchment:#f5f0e8;--warm-mid:#e8dcc8;
+  --accent:#8b6f47;--accent-light:#c4a882;--accent-deep:#5c4530;
+  --muted:#9c8f7d;--white:#fffdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--parchment);color:var(--ink);min-height:100vh;padding:28px 16px 80px;}
+
+/* ── HEADER ── */
+header{text-align:center;margin-bottom:28px;}
+header::before,header::after{content:'';display:block;width:70px;height:1px;background:var(--accent);margin:0 auto;}
+header::before{margin-bottom:18px;}header::after{margin-top:12px;}
+.header-label{font-size:10px;letter-spacing:.35em;color:var(--muted);text-transform:uppercase;font-weight:300;margin-bottom:7px;}
+h1{font-family:'Noto Serif JP',serif;font-weight:600;font-size:clamp(18px,3.5vw,26px);color:var(--accent-deep);letter-spacing:.05em;line-height:1.3;}
+.subtitle{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:5px;}
+
+/* ── TABS ── */
+.tabs{display:flex;justify-content:center;margin-bottom:20px;border-bottom:2px solid var(--warm-mid);}
+.tab-btn{font-family:'Noto Sans JP',sans-serif;font-size:12px;letter-spacing:.06em;padding:9px 18px;background:none;border:none;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.tab-btn.active{color:var(--accent-deep);border-bottom-color:var(--accent);font-weight:500;}
+.tab-btn:hover:not(.active){color:var(--accent);}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px;}
+.btn{font-family:'Noto Sans JP',sans-serif;font-size:12px;padding:7px 15px;border-radius:2px;cursor:pointer;transition:all .2s;letter-spacing:.04em;}
+.btn-primary{background:var(--accent);color:#fff;border:none;}
+.btn-primary:hover{background:var(--accent-deep);}
+.btn-outline{background:transparent;border:1px solid var(--accent-light);color:var(--accent-deep);}
+.btn-outline:hover{background:var(--warm-mid);}
+#saveIndicator{text-align:center;font-size:11px;color:var(--muted);margin-bottom:12px;min-height:16px;letter-spacing:.04em;}
+
+/* ── STATS ── */
+.stats-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px;}
+.stat-item{background:var(--white);border:1px solid var(--warm-mid);border-radius:3px;padding:8px 13px;text-align:center;min-width:68px;}
+.stat-num{font-family:'Noto Serif JP',serif;font-size:19px;font-weight:600;line-height:1;color:var(--accent-deep);}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:3px;}
+
+/* ── LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--warm-mid);border-radius:4px;box-shadow:0 2px 20px rgba(90,60,20,.07);}
+table{border-collapse:collapse;background:var(--white);font-size:12px;}
+thead tr.group-row th{padding:10px 8px 6px;font-family:'Noto Serif JP',serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-align:center;white-space:nowrap;position:sticky;top:0;z-index:12;}
+thead tr.sub-row th{padding:6px 8px 9px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:11px;letter-spacing:.05em;text-align:center;white-space:nowrap;position:sticky;top:33px;z-index:11;border-top:1px solid rgba(255,255,255,.15);}
+thead tr.group-row th.th-label{background:var(--accent-deep);color:#fffdf8;min-width:145px;text-align:left;padding-left:14px;position:sticky;left:0;z-index:22;border-right:2px solid rgba(255,255,255,.2);vertical-align:middle;}
+thead tr.sub-row th.th-label{background:var(--accent-deep);color:#fffdf8;min-width:145px;text-align:left;padding-left:14px;position:sticky;left:0;z-index:21;border-right:2px solid rgba(255,255,255,.2);}
+tbody tr{transition:background .12s;}
+tbody tr:hover td{background:#f7f2ea !important;}
+td.row-label{font-family:'Noto Serif JP',serif;font-weight:600;padding:12px 10px 12px 14px;vertical-align:top;white-space:nowrap;position:sticky;left:0;z-index:5;background:var(--white);border-bottom:1px solid var(--warm-mid);border-right:2px solid var(--warm-mid);}
+.row-label-inner{display:flex;align-items:flex-start;gap:7px;}
+.row-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+td.cell{vertical-align:top;padding:7px;min-width:165px;border-bottom:1px solid var(--warm-mid);border-left:1px solid var(--warm-mid);background:var(--white);}
+td.cell.group-start{border-left:2px solid var(--warm-mid);}
+
+/* ── COLOR PALETTE (16 colors) ── */
+/* Group header (dark) / sub-header (mid) / light bg / CSS var name */
+.gh-forest    {background:#2d5a3d;color:#fff;} .sh-forest    {background:rgba(45,90,61,.78);color:#fff;}
+.gh-sage      {background:#4a7c59;color:#fff;} .sh-sage      {background:rgba(74,124,89,.78);color:#fff;}
+.gh-teal      {background:#2a7070;color:#fff;} .sh-teal      {background:rgba(42,112,112,.78);color:#fff;}
+.gh-ocean     {background:#2c4a6b;color:#fff;} .sh-ocean     {background:rgba(44,74,107,.78);color:#fff;}
+.gh-sky       {background:#3a6ea8;color:#fff;} .sh-sky       {background:rgba(58,110,168,.78);color:#fff;}
+.gh-indigo    {background:#3d3580;color:#fff;} .sh-indigo    {background:rgba(61,53,128,.78);color:#fff;}
+.gh-plum      {background:#5c3070;color:#fff;} .sh-plum      {background:rgba(92,48,112,.78);color:#fff;}
+.gh-mauve     {background:#7a5c8a;color:#fff;} .sh-mauve     {background:rgba(122,92,138,.78);color:#fff;}
+.gh-rose      {background:#8b3a5a;color:#fff;} .sh-rose      {background:rgba(139,58,90,.78);color:#fff;}
+.gh-crimson   {background:#8b2d2d;color:#fff;} .sh-crimson   {background:rgba(139,45,45,.78);color:#fff;}
+.gh-terracotta{background:#a0522d;color:#fff;} .sh-terracotta{background:rgba(160,82,45,.78);color:#fff;}
+.gh-amber     {background:#a66b3a;color:#fff;} .sh-amber     {background:rgba(166,107,58,.78);color:#fff;}
+.gh-gold      {background:#8b7030;color:#fff;} .sh-gold      {background:rgba(139,112,48,.78);color:#fff;}
+.gh-olive     {background:#6b6b30;color:#fff;} .sh-olive     {background:rgba(107,107,48,.78);color:#fff;}
+.gh-slate     {background:#4a5568;color:#fff;} .sh-slate     {background:rgba(74,85,104,.78);color:#fff;}
+.gh-stone     {background:#6b7280;color:#fff;} .sh-stone     {background:rgba(107,114,128,.78);color:#fff;}
+
+/* add-sub-col / del buttons in header */
+.add-sub-btn{display:inline-flex;align-items:center;justify-content:center;margin-left:6px;font-size:11px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:2px;width:18px;height:18px;cursor:pointer;transition:background .15s;flex-shrink:0;vertical-align:middle;}
+.add-sub-btn:hover{background:rgba(255,255,255,.45);}
+.del-sub-btn{display:inline-flex;align-items:center;justify-content:center;margin-left:4px;font-size:9px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:rgba(255,255,255,.85);border-radius:2px;width:15px;height:15px;cursor:pointer;vertical-align:middle;transition:background .15s;}
+.del-sub-btn:hover{background:rgba(255,80,80,.55);color:#fff;}
+
+/* ── TASK CARDS ── */
+.tasks-wrap{display:flex;flex-direction:column;gap:4px;}
+.task-card{border-radius:3px;border:1px solid var(--warm-mid);background:#fffdf8;overflow:hidden;transition:box-shadow .15s;}
+.task-card:hover{box-shadow:0 2px 8px rgba(90,60,20,.10);}
+.task-top{display:flex;align-items:center;gap:5px;padding:5px 7px;cursor:pointer;user-select:none;}
+.task-status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.s-todo  {background:#b0a898;} /* グレー：未着手 */
+.s-wip   {background:#5b7fa6;} /* ブルー：作成中 */
+.s-posted{background:#7a5c8a;} /* パープル：投稿済 */
+.task-title{flex:1;font-size:11px;line-height:1.3;color:var(--ink);word-break:break-all;}
+.task-title.done-text{text-decoration:line-through;color:var(--muted);}
+.deadline-badge{font-size:9px;padding:1px 4px;border-radius:2px;font-weight:500;white-space:nowrap;flex-shrink:0;}
+.dl-urgent{background:rgba(196,92,92,.15);color:#c45c5c;border:1px solid rgba(196,92,92,.3);}
+.dl-warn  {background:rgba(212,136,42,.15);color:#d4882a;border:1px solid rgba(212,136,42,.3);}
+.dl-ok    {background:rgba(74,124,89,.12); color:#4a7c59;border:1px solid rgba(74,124,89,.25);}
+.dl-done  {background:rgba(122,92,138,.12);color:#7a5c8a;border:1px solid rgba(122,92,138,.25);}
+.task-arrow{font-size:7px;color:var(--muted);transition:transform .2s;flex-shrink:0;}
+.task-card.open .task-arrow{transform:rotate(180deg);}
+.task-detail{display:none;padding:0 7px 7px;border-top:1px solid var(--warm-mid);}
+.task-card.open .task-detail{display:block;}
+.detail-row{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;}
+.detail-label{color:var(--muted);white-space:nowrap;min-width:46px;}
+.detail-select,.detail-input{flex:1;font-family:'Noto Sans JP',sans-serif;font-size:11px;padding:3px 5px;border:1px solid var(--warm-mid);border-radius:2px;background:var(--parchment);color:var(--ink);outline:none;}
+.detail-select:focus,.detail-input:focus{border-color:var(--accent);}
+.detail-memo{width:100%;font-family:'Noto Sans JP',sans-serif;font-size:11px;padding:4px 5px;border:1px solid var(--warm-mid);border-radius:2px;background:var(--parchment);color:var(--ink);resize:vertical;outline:none;min-height:40px;margin-top:5px;}
+.detail-memo:focus{border-color:var(--accent);}
+.task-del-btn{display:block;width:100%;margin-top:6px;font-size:10px;font-family:'Noto Sans JP',sans-serif;background:none;border:1px solid rgba(196,92,92,.3);color:#c45c5c;padding:3px;border-radius:2px;cursor:pointer;transition:all .2s;}
+.task-del-btn:hover{background:#c45c5c;color:#fff;}
+.add-wrap{display:flex;gap:3px;margin-top:5px;}
+.add-input{flex:1;font-size:11px;padding:4px 6px;border:1px dashed var(--accent-light);border-radius:2px;background:transparent;color:var(--ink);font-family:'Noto Sans JP',sans-serif;outline:none;min-width:0;}
+.add-input:focus{border-color:var(--accent);}
+.add-btn{font-size:14px;background:none;border:1px solid var(--accent-light);color:var(--accent);border-radius:2px;width:24px;height:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.add-btn:hover{background:var(--accent);color:#fff;}
+.add-row-btn{display:block;width:100%;margin-top:10px;background:transparent;border:1px dashed var(--accent-light);color:var(--muted);font-family:'Noto Sans JP',sans-serif;font-size:12px;padding:9px;cursor:pointer;border-radius:2px;transition:all .2s;}
+.add-row-btn:hover{background:var(--warm-mid);color:var(--accent-deep);border-style:solid;}
+
+/* ── TASK LIST ── */
+#taskListView{display:none;}
+.tl-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.tl-filter-select{font-family:'Noto Sans JP',sans-serif;font-size:12px;padding:6px 9px;border:1px solid var(--warm-mid);border-radius:2px;background:var(--white);color:var(--ink);outline:none;}
+.tl-card{background:var(--white);border:1px solid var(--warm-mid);border-radius:3px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:flex-start;gap:11px;}
+.tl-card:hover{box-shadow:0 2px 10px rgba(90,60,20,.08);}
+.tl-left{flex:1;}
+.tl-title{font-size:13px;color:var(--ink);line-height:1.4;}
+.tl-title.done-text{text-decoration:line-through;color:var(--muted);}
+.tl-meta{font-size:11px;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.tl-memo{font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;}
+.tl-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.status-pill{font-size:10px;padding:3px 8px;border-radius:10px;white-space:nowrap;font-weight:500;}
+.sp-todo  {background:rgba(176,168,152,.2);color:#7a6e62;}
+.sp-wip   {background:rgba(91,127,166,.15);color:#5b7fa6;}
+.sp-posted{background:rgba(122,92,138,.15);color:#7a5c8a;}
+
+/* ── CALENDAR ── */
+#calendarView{display:none;}
+.cal-nav{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:14px;}
+.cal-nav-btn{background:none;border:1px solid var(--warm-mid);border-radius:2px;width:30px;height:30px;cursor:pointer;font-size:13px;color:var(--accent);transition:all .2s;}
+.cal-nav-btn:hover{background:var(--warm-mid);}
+.cal-month{font-family:'Noto Serif JP',serif;font-size:15px;color:var(--accent-deep);min-width:120px;text-align:center;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-weekday{font-size:10px;text-align:center;padding:5px 2px;color:var(--muted);}
+.cal-weekday.sun{color:#c45c5c;}.cal-weekday.sat{color:#5b7fa6;}
+.cal-day{min-height:72px;background:var(--white);border:1px solid var(--warm-mid);border-radius:2px;padding:4px;position:relative;}
+.cal-day.other-month{background:#f8f3ea;opacity:.5;}
+.cal-day.today{border-color:var(--accent);}
+.cal-day.week-start{border-left:2px solid var(--accent-light);}
+.cal-day-num{font-size:10px;color:var(--muted);margin-bottom:3px;font-weight:500;display:flex;justify-content:space-between;align-items:center;}
+.cal-day.today .cal-day-num{color:var(--accent-deep);font-weight:700;}
+.cal-day.sun-col .cal-day-num{color:#c45c5c;}
+.cal-day.sat-col .cal-day-num{color:#5b7fa6;}
+.week-count-badge{font-size:8px;background:var(--accent-light);color:#fff;border-radius:2px;padding:0 3px;display:none;}
+.week-start .week-count-badge{display:inline;}
+.cal-task-dot{font-size:9px;line-height:1.3;padding:1px 3px;border-radius:2px;margin-bottom:2px;cursor:default;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+
+/* ── WEEKLY VIEW ── */
+#weeklyView{display:none;}
+.weekly-nav{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:16px;}
+.weekly-nav-btn{background:none;border:1px solid var(--warm-mid);border-radius:2px;width:30px;height:30px;cursor:pointer;font-size:13px;color:var(--accent);transition:all .2s;}
+.weekly-nav-btn:hover{background:var(--warm-mid);}
+.weekly-label{font-family:'Noto Serif JP',serif;font-size:14px;color:var(--accent-deep);min-width:200px;text-align:center;}
+.week-summary{display:grid;grid-template-columns:repeat(7,1fr) 160px;gap:4px;margin-bottom:20px;}
+.week-day-col{background:var(--white);border:1px solid var(--warm-mid);border-radius:3px;overflow:hidden;}
+.week-day-hdr{padding:6px 4px;text-align:center;font-size:11px;font-weight:500;}
+.week-day-hdr.sun{background:rgba(196,92,92,.12);color:#c45c5c;}
+.week-day-hdr.sat{background:rgba(91,127,166,.12);color:#5b7fa6;}
+.week-day-hdr.today-col{background:var(--accent-deep);color:#fff;}
+.week-day-body{padding:4px;}
+.week-task-chip{font-size:10px;padding:3px 5px;border-radius:2px;margin-bottom:3px;cursor:default;word-break:break-all;line-height:1.3;}
+.week-empty{font-size:10px;color:var(--muted);text-align:center;padding:8px 4px;font-style:italic;}
+.week-count-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.week-count-item{background:var(--white);border:1px solid var(--warm-mid);border-radius:3px;padding:6px 12px;font-size:11px;display:flex;align-items:center;gap:6px;}
+.week-count-num{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:600;color:var(--accent-deep);}
+
+/* ── MONTHLY SUMMARY ── */
+#monthlyView{display:none;}
+.monthly-grid{display:block;margin-bottom:24px;}
+.monthly-card{background:var(--white);border:1px solid var(--warm-mid);border-radius:4px;overflow:hidden;}
+.monthly-card-hdr{padding:8px 12px;font-family:'Noto Serif JP',serif;font-size:13px;font-weight:600;color:#fff;display:flex;justify-content:space-between;align-items:center;}
+.monthly-card-count{font-size:20px;font-weight:700;}
+.monthly-card-body{padding:8px 12px;}
+.monthly-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:2px 0;border-bottom:1px solid var(--warm-mid);}
+.monthly-row:last-child{border-bottom:none;}
+.monthly-row strong{color:var(--ink);}
+.monthly-weeks{margin-top:10px;}
+.monthly-week-bar{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;}
+.bar-label{width:55px;color:var(--muted);flex-shrink:0;}
+.bar-track{flex:1;height:10px;background:var(--warm-mid);border-radius:5px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:5px;background:var(--accent);transition:width .4s;}
+.bar-num{width:20px;text-align:right;color:var(--ink);font-weight:500;}
+
+/* ── MODALS ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(20,15,10,.45);z-index:1000;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);border-radius:4px;padding:24px 24px 18px;width:min(480px,92vw);box-shadow:0 8px 40px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:'Noto Serif JP',serif;font-size:15px;margin-bottom:14px;color:var(--accent-deep);}
+.modal label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;letter-spacing:.04em;}
+.modal input,.modal select{width:100%;font-family:'Noto Sans JP',sans-serif;font-size:13px;padding:7px 9px;border:1px solid var(--warm-mid);border-radius:2px;background:var(--parchment);color:var(--ink);margin-bottom:12px;outline:none;}
+.modal input:focus,.modal select:focus{border-color:var(--accent);}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px;}
+.color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}
+.color-swatch{width:100%;height:28px;border-radius:3px;cursor:pointer;border:2px solid transparent;transition:all .15s;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;letter-spacing:.03em;}
+.color-swatch.selected{border-color:#fff;box-shadow:0 0 0 2px var(--accent-deep);}
+.color-preview-strip{height:5px;border-radius:2px;margin-bottom:12px;transition:background .2s;}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent-deep);color:#fffdf8;font-size:12px;padding:9px 18px;border-radius:3px;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:2000;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+footer{text-align:center;margin-top:34px;font-size:11px;color:var(--muted);letter-spacing:.1em;}
+@media print{.toolbar,.tabs,.add-row-btn,.add-btn,.task-del-btn,.add-wrap,.task-arrow,.task-detail,#taskListView,#calendarView,#weeklyView,#monthlyView,.add-sub-btn,.del-sub-btn{display:none !important;}#matrixView{display:block !important;}body{background:white;padding:8px;}}
+</style>
+</head>
+<body>
+<header>
+  <p class="header-label">MIKAKAN INSTAGRAM STRATEGY</p>
+  <h1>投稿コンテンツマトリクス</h1>
+  <p class="subtitle">縦軸：投稿テーマ　｜　横軸：ジャンル＆カテゴリ　｜　タスク・期限・投稿数管理</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('matrix')">📊 マトリクス</button>
+  <button class="tab-btn" onclick="switchTab('tasklist')">📋 タスク一覧</button>
+  <button class="tab-btn" onclick="switchTab('weekly')">📅 週別</button>
+  <button class="tab-btn" onclick="switchTab('monthly')">📈 月別</button>
+  <button class="tab-btn" onclick="switchTab('calendar')">🗓 カレンダー</button>
+</div>
+
+<div class="toolbar">
+  <button class="btn btn-primary" onclick="openAddGroupModal()">＋ グループ追加</button>
+  <button class="btn btn-outline" onclick="openAddRowModal()">＋ テーマ追加</button>
+  <button class="btn btn-outline" onclick="exportJSON()">📤 エクスポート</button>
+  <button class="btn btn-outline" onclick="importJSON()">📂 インポート</button>
+  <button class="btn btn-outline" onclick="window.print()">🖨 印刷</button>
+  <button class="btn btn-outline" onclick="confirmReset()" style="border-color:#c45c5c;color:#c45c5c;">🗑 リセット</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)">
+</div>
+<div id="saveIndicator"></div>
+<div class="legend" id="legend"></div>
+<div class="stats-bar" id="statsBar"></div>
+
+<!-- MATRIX -->
+<div id="matrixView">
+  <div class="table-wrap"><table id="matrix"></table></div>
+  <button class="add-row-btn" onclick="openAddRowModal()">＋ 投稿テーマ（縦軸）を追加</button>
+</div>
+
+<!-- TASK LIST -->
+<div id="taskListView">
+  <div class="tl-filters">
+    <select class="tl-filter-select" id="filterStatus" onchange="renderTaskList()">
+      <option value="">全ステータス</option>
+      <option value="todo">未着手</option><option value="wip">作成中</option><option value="posted">投稿済</option>
+    </select>
+    <select class="tl-filter-select" id="filterGroup" onchange="renderTaskList()"><option value="">全グループ</option></select>
+    <select class="tl-filter-select" id="filterCol" onchange="renderTaskList()"><option value="">全カテゴリ</option></select>
+    <select class="tl-filter-select" id="filterUrgency" onchange="renderTaskList()">
+      <option value="">全期限</option>
+      <option value="urgent">期限切れ・本日</option><option value="warn">3日以内</option>
+      <option value="ok">余裕あり</option><option value="none">期限なし</option>
+    </select>
+    <select class="tl-filter-select" id="sortBy" onchange="renderTaskList()">
+      <option value="deadline">期限順</option><option value="status">ステータス順</option><option value="group">グループ順</option>
+    </select>
+  </div>
+  <div id="taskListBody"></div>
+</div>
+
+<!-- WEEKLY -->
+<div id="weeklyView">
+  <div class="weekly-nav">
+    <button class="weekly-nav-btn" onclick="weekPrev()">‹</button>
+    <span class="weekly-label" id="weeklyLabel"></span>
+    <button class="weekly-nav-btn" onclick="weekNext()">›</button>
+  </div>
+  <div class="week-count-row" id="weekCountRow"></div>
+  <div class="week-summary" id="weekSummary"></div>
+</div>
+
+<!-- MONTHLY -->
+<div id="monthlyView">
+  <div class="cal-nav" style="margin-bottom:18px;">
+    <button class="cal-nav-btn" onclick="monthPrev()">‹</button>
+    <span class="cal-month" id="monthlyMonthLabel"></span>
+    <button class="cal-nav-btn" onclick="monthNext()">›</button>
+  </div>
+  <div class="monthly-grid" id="monthlyGrid"></div>
+</div>
+
+<!-- CALENDAR -->
+<div id="calendarView">
+  <div class="cal-nav">
+    <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+    <span class="cal-month" id="calMonthLabel"></span>
+    <button class="cal-nav-btn" onclick="calNext()">›</button>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+</div>
+
+<!-- Modal: add GROUP -->
+<div class="modal-bg" id="groupModal">
+  <div class="modal">
+    <h3>グループ（横軸）を追加</h3>
+    <label>グループ名</label>
+    <input type="text" id="grpName" placeholder="例：ストーリーズ">
+    <label>カラー</label>
+    <div class="color-grid" id="grpColorGrid"></div>
+    <div class="color-preview-strip" id="grpColorPreview"></div>
+    <label>最初のカテゴリ名</label>
+    <input type="text" id="grpFirstSub" placeholder="例：フィード投稿">
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeModals()">キャンセル</button>
+      <button class="btn btn-primary" onclick="addGroup()">追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: add SUB-COL -->
+<div class="modal-bg" id="subColModal">
+  <div class="modal">
+    <h3 id="subColModalTitle">カテゴリを追加</h3>
+    <label>カテゴリ名</label>
+    <input type="text" id="subColName" placeholder="例：週末限定">
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeModals()">キャンセル</button>
+      <button class="btn btn-primary" onclick="addSubCol()">追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: add ROW -->
+<div class="modal-bg" id="rowModal">
+  <div class="modal">
+    <h3>投稿テーマ（縦軸）を追加</h3>
+    <label>テーマ名</label>
+    <input type="text" id="rowName" placeholder="例：季節限定メニュー">
+    <label>カラー</label>
+    <div class="color-grid" id="rowColorGrid"></div>
+    <div class="color-preview-strip" id="rowColorPreview"></div>
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeModals()">キャンセル</button>
+      <button class="btn btn-primary" onclick="addRow()">追加</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer>三笠館 SNS運用チーム ｜ 自動保存・週別・月別・カレンダー機能付き ｜ 随時更新</footer>
+
+<script>
+/* ═══════════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════════ */
+const STATUS_LABELS={todo:'未着手',wip:'作成中',posted:'投稿済'};
+const STATUS_ORDER=['todo','wip','posted'];
+// ※ 確認待ち・完成ステータスは廃止済み
+
+// 16色パレット定義
+const PALETTE=[
+  {key:'gh-forest',    hex:'#2d5a3d', label:'フォレスト'},
+  {key:'gh-sage',      hex:'#4a7c59', label:'セージ'},
+  {key:'gh-teal',      hex:'#2a7070', label:'ティール'},
+  {key:'gh-ocean',     hex:'#2c4a6b', label:'オーシャン'},
+  {key:'gh-sky',       hex:'#3a6ea8', label:'スカイ'},
+  {key:'gh-indigo',    hex:'#3d3580', label:'インディゴ'},
+  {key:'gh-plum',      hex:'#5c3070', label:'プラム'},
+  {key:'gh-mauve',     hex:'#7a5c8a', label:'モーブ'},
+  {key:'gh-rose',      hex:'#8b3a5a', label:'ローズ'},
+  {key:'gh-crimson',   hex:'#8b2d2d', label:'クリムゾン'},
+  {key:'gh-terracotta',hex:'#a0522d', label:'テラコッタ'},
+  {key:'gh-amber',     hex:'#a66b3a', label:'アンバー'},
+  {key:'gh-gold',      hex:'#8b7030', label:'ゴールド'},
+  {key:'gh-olive',     hex:'#6b6b30', label:'オリーブ'},
+  {key:'gh-slate',     hex:'#4a5568', label:'スレート'},
+  {key:'gh-stone',     hex:'#6b7280', label:'ストーン'},
+];
+const SH_CLASS_MAP=Object.fromEntries(PALETTE.map(p=>[p.key,p.key.replace('gh-','sh-')]));
+const COLOR_HEX=Object.fromEntries(PALETTE.map(p=>[p.key,p.hex]));
+
+function uid(){return 'x'+Date.now()+Math.random().toString(36).slice(2,5);}
+function mk(title){return{id:uid(),title,status:'todo',deadline:'',assignee:'',memo:''};}
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ═══════════════════════════════════════════════
+   INITIAL STATE
+═══════════════════════════════════════════════ */
+let state={
+  groups:[
+    {id:'g1',name:'宿泊',        colorClass:'gh-sage',   cols:[{id:'c1a',name:'木造棟'},{id:'c1b',name:'RC棟'}]},
+    {id:'g2',name:'サウナ',      colorClass:'gh-ocean',  cols:[{id:'c2a',name:'サウナ全般'}]},
+    {id:'g3',name:'カフェ',      colorClass:'gh-amber',  cols:[{id:'c3a',name:'モーニング'},{id:'c3b',name:'日中'},{id:'c3c',name:'夜'}]},
+    {id:'g4',name:'スタッフ＆社員',colorClass:'gh-mauve', cols:[{id:'c4a',name:'スタッフ全般'}]},
+    {id:'g5',name:'イベント',    colorClass:'gh-crimson', cols:[{id:'c5a',name:'集いの実マルシェ'},{id:'c5b',name:'外部マーケット'}]},
+    {id:'g6',name:'農家',        colorClass:'gh-olive',  cols:[{id:'c6a',name:'農家・生産者'}]},
+  ],
+  rows:[
+    {id:'r1',name:'雰囲気・空間',colorClass:'gh-teal',cells:{
+      c1a:[mk('木造棟の廊下・縁側'),mk('朝の光差し込む和室'),mk('窓からの庭の眺め')],
+      c1b:[mk('RC棟の洗練された内装'),mk('モダンな客室の佇まい')],
+      c2a:[mk('サウナ室の佇まい'),mk('薪の煙・外気浴スペース'),mk('夜のサウナ外観')],
+      c3a:[mk('朝の窓辺席・光の入り方')],
+      c3b:[mk('カフェ内装・席の雰囲気'),mk('テラスの昼の表情')],
+      c3c:[mk('夜のキャンドル照明'),mk('夜のバーカウンター')],
+      c4a:[],
+      c5a:[mk('会場装飾のBefore→After'),mk('マルシェ会場の全景')],
+      c5b:[mk('外部会場の雰囲気'),mk('ブース設営の様子')],
+      c6a:[mk('農場・畑の風景'),mk('早朝の収穫作業')]
+    }},
+    {id:'r2',name:'フード＆ドリンク',colorClass:'gh-amber',cells:{
+      c1a:[mk('木造棟の夕食コース紹介'),mk('朝食の地物食材')],
+      c1b:[mk('RC棟の朝食プレート'),mk('RC棟夕食コース一皿')],
+      c2a:[],
+      c3a:[mk('モーニングセット'),mk('モーニングコーヒー')],
+      c3b:[mk('ランチプレート'),mk('カフェスイーツ'),mk('日替わりドリンク')],
+      c3c:[mk('夜のシグネチャードリンク'),mk('夜のデザートメニュー')],
+      c4a:[],
+      c5a:[mk('マルシェ出店グルメ紹介'),mk('マルシェ限定メニュー')],
+      c5b:[mk('外部イベント限定メニュー'),mk('出展フード紹介')],
+      c6a:[mk('農家直送食材の紹介'),mk('旬の野菜・果物クローズアップ'),mk('食材が料理になるまで')]
+    }},
+    {id:'r3',name:'体験・プロセス',colorClass:'gh-sky',cells:{
+      c1a:[mk('木造棟チェックイン〜お部屋まで'),mk('浴衣に着替えてお散歩'),mk('囲炉裏の夜')],
+      c1b:[mk('RC棟チェックイン体験'),mk('モダン露天風呂')],
+      c2a:[mk('ロウリュの瞬間'),mk('水風呂→外気浴の流れ'),mk('薪割り体験')],
+      c3a:[mk('モーニング仕込み風景'),mk('ハンドドリップの工程')],
+      c3b:[mk('ランチ提供の流れ'),mk('カフェ仕込み風景')],
+      c3c:[mk('夜の仕込み・バー準備')],
+      c4a:[mk('スタッフ朝礼・準備風景'),mk('料理仕込みの裏側')],
+      c5a:[mk('マルシェ搬入・設営タイムラプス'),mk('ワークショップの様子')],
+      c5b:[mk('外部搬入・出展準備'),mk('ブース運営の様子')],
+      c6a:[mk('種まき〜収穫のプロセス'),mk('農家さんの手仕事'),mk('農場ツアーの様子')]
+    }},
+    {id:'r4',name:'スタッフ紹介',colorClass:'gh-plum',cells:{
+      c1a:[mk('木造棟担当・仲居さん紹介')],
+      c1b:[mk('RC棟フロントスタッフ紹介')],
+      c2a:[mk('サウナ担当スタッフ紹介'),mk('薪の仕入れ・管理の話')],
+      c3a:[mk('モーニング担当バリスタ紹介')],
+      c3b:[mk('カフェシェフのこだわり')],
+      c3c:[mk('夜のバースタッフ紹介')],
+      c4a:[mk('新入スタッフ自己紹介'),mk('スタッフの地元愛エピソード'),mk('チームの集合写真')],
+      c5a:[mk('マルシェ担当スタッフの想い')],
+      c5b:[mk('外部イベント担当者紹介')],
+      c6a:[mk('農家さん本人インタビュー'),mk('農家とのコラボ秘話')]
+    }},
+    {id:'r5',name:'お客様の声・体験',colorClass:'gh-rose',cells:{
+      c1a:[mk('木造棟ゲストのリアクション'),mk('リピーターのエピソード')],
+      c1b:[mk('RC棟ゲストの感想')],
+      c2a:[mk('サウナ初体験ゲスト感想'),mk('常連サウナーの声')],
+      c3a:[mk('モーニング常連客の声')],
+      c3b:[mk('カフェを気に入った地元ファン'),mk('観光客の来店レポ')],
+      c3c:[mk('夜カフェ利用ゲストの声')],
+      c4a:[],
+      c5a:[mk('マルシェ来場者の笑顔'),mk('出店者インタビュー')],
+      c5b:[mk('外部イベント来場者の声')],
+      c6a:[mk('農家体験参加者の感想'),mk('地元ファンの農家紹介')]
+    }},
+    {id:'r6',name:'季節・地域ネタ',colorClass:'gh-forest',cells:{
+      c1a:[mk('木造棟の季節の飾り'),mk('雪景色の和館'),mk('梅雨の楽しみ方')],
+      c1b:[mk('RC棟の季節アレンジ')],
+      c2a:[mk('冬サウナの醍醐味'),mk('新緑の外気浴'),mk('紅葉の中のサウナ')],
+      c3a:[mk('季節限定モーニング')],
+      c3b:[mk('季節限定ドリンク告知'),mk('地元食材入荷レポ')],
+      c3c:[mk('季節限定夜のドリンク')],
+      c4a:[mk('地域の祭り・行事参加'),mk('スタッフのおすすめスポット')],
+      c5a:[mk('集いの実マルシェ告知'),mk('マルシェ出展報告')],
+      c5b:[mk('地域マルシェ出展報告')],
+      c6a:[mk('季節の旬野菜・果物紹介'),mk('農家カレンダー（農繁期）'),mk('地域の農業文化')]
+    }},
+    {id:'r7',name:'お知らせ・告知',colorClass:'gh-slate',cells:{
+      c1a:[mk('木造棟プランリニューアル'),mk('空室お知らせ（木造・週末）')],
+      c1b:[mk('RC棟プラン案内'),mk('空室お知らせ（RC・週末）')],
+      c2a:[mk('サウナ貸切プラン案内'),mk('新サービス導入告知')],
+      c3a:[mk('モーニング営業時間')],
+      c3b:[mk('カフェ新メニュー登場'),mk('テイクアウト開始')],
+      c3c:[mk('夜営業開始・変更のお知らせ')],
+      c4a:[mk('スタッフ募集'),mk('研修・資格取得報告')],
+      c5a:[mk('次回マルシェ日程'),mk('出店者募集')],
+      c5b:[mk('外部イベント出展予定')],
+      c6a:[mk('農家コラボメニュー告知'),mk('農場見学イベント告知')]
+    }},
+  ]
+};
+
+/* ── MIGRATE ── */
+function migrateState(s){
+  if(s.columns&&!s.groups){
+    s.groups=s.columns.map(c=>({id:'g'+c.id,name:c.name,colorClass:'gh-stone',cols:[{id:c.id,name:c.name}]}));
+    delete s.columns;
+  }
+  s.rows.forEach(row=>{
+    Object.keys(row.cells).forEach(colId=>{
+      row.cells[colId]=(row.cells[colId]||[]).map(item=>{
+        if(typeof item==='string') return{id:uid(),title:item,status:'todo',deadline:'',assignee:'',memo:''};
+        // remove old statuses
+        if(item.status==='review'||item.status==='done') item.status='wip';
+        return item;
+      });
+    });
+    if(!row.colorClass) row.colorClass=row.color||'gh-stone';
+  });
+  return s;
+}
+
+function allCols(){
+  const out=[];
+  state.groups.forEach(g=>g.cols.forEach(c=>out.push({...c,groupId:g.id,groupName:g.name,colorClass:g.colorClass})));
+  return out;
+}
+function allTasks(){
+  const out=[];
+  state.rows.forEach(row=>{
+    allCols().forEach(col=>{
+      (row.cells[col.id]||[]).forEach(task=>{
+        out.push({...task,rowName:row.name,colName:col.name,groupName:col.groupName,
+          colorClass:col.colorClass,colId:col.id,groupId:col.groupId,rowId:row.id});
+      });
+    });
+  });
+  return out;
+}
+
+/* ── DEADLINE ── */
+function dlClass(dl,status){
+  if(status==='posted') return 'dl-done';
+  if(!dl) return '';
+  const today=new Date();today.setHours(0,0,0,0);
+  const d=new Date(dl);d.setHours(0,0,0,0);
+  const diff=Math.floor((d-today)/86400000);
+  if(diff<=0) return 'dl-urgent'; if(diff<=3) return 'dl-warn'; return 'dl-ok';
+}
+function dlLabel(dl,status){
+  if(status==='posted') return '投稿済';
+  if(!dl) return null;
+  const today=new Date();today.setHours(0,0,0,0);
+  const d=new Date(dl);d.setHours(0,0,0,0);
+  const diff=Math.floor((d-today)/86400000);
+  const mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
+  if(diff<0) return `⚠ ${mm}/${dd} 期限切れ`;
+  if(diff===0) return '🔴 本日';
+  if(diff<=3) return `🟡 ${mm}/${dd}（${diff}日後）`;
+  return `${mm}/${dd}`;
+}
+function urgencyOf(t){
+  if(t.status==='posted') return 'posted';
+  if(!t.deadline) return 'none';
+  const today=new Date();today.setHours(0,0,0,0);
+  const d=new Date(t.deadline);d.setHours(0,0,0,0);
+  const diff=Math.floor((d-today)/86400000);
+  if(diff<=0) return 'urgent'; if(diff<=3) return 'warn'; return 'ok';
+}
+
+/* ── STATS ── */
+function renderStats(){
+  const c={todo:0,wip:0,posted:0,urgent:0};
+  allTasks().forEach(t=>{
+    c[t.status]=(c[t.status]||0)+1;
+    if(urgencyOf(t)==='urgent'&&t.status!=='posted') c.urgent++;
+  });
+  document.getElementById('statsBar').innerHTML=`
+    <div class="stat-item"><div class="stat-num">${c.todo}</div><div class="stat-lbl">未着手</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:#5b7fa6">${c.wip}</div><div class="stat-lbl">作成中</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:#7a5c8a">${c.posted}</div><div class="stat-lbl">投稿済</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:#c45c5c">${c.urgent}</div><div class="stat-lbl">⚠ 要対応</div></div>
+  `;
+}
+
+/* ── LEGEND ── */
+function renderLegend(){
+  document.getElementById('legend').innerHTML=state.groups.map(g=>`
+    <div class="legend-item">
+      <span class="legend-dot" style="background:${COLOR_HEX[g.colorClass]||'#999'}"></span>
+      <strong style="color:${COLOR_HEX[g.colorClass]||'#999'}">${escH(g.name)}</strong>
+      <span style="font-size:10px;color:var(--muted)">(${g.cols.map(c=>escH(c.name)).join('・')})</span>
+      <button onclick="deleteGroup('${g.id}')" style="font-size:10px;background:none;border:none;color:#c45c5c;cursor:pointer;padding:0 2px;">✕</button>
+    </div>`).join('');
+}
+
+/* ── TABLE ── */
+function renderTable(){
+  const tbl=document.getElementById('matrix');
+  const cols=allCols();
+  let groupRow=`<tr class="group-row"><th class="th-label" rowspan="2">投稿テーマ</th>`;
+  state.groups.forEach(g=>{
+    groupRow+=`<th class="${g.colorClass}" colspan="${g.cols.length}">
+      ${escH(g.name)}<button class="add-sub-btn" onclick="openAddSubColModal('${g.id}')" title="カテゴリ追加">＋</button>
+    </th>`;
+  });
+  groupRow+=`</tr>`;
+  let subRow=`<tr class="sub-row"><th class="th-label" style="display:none"></th>`;
+  state.groups.forEach(g=>{
+    g.cols.forEach(col=>{
+      subRow+=`<th class="${SH_CLASS_MAP[g.colorClass]||'sh-stone'}">
+        ${escH(col.name)}<button class="del-sub-btn" onclick="deleteSubCol('${g.id}','${col.id}')" title="削除">✕</button>
+      </th>`;
+    });
+  });
+  subRow+=`</tr>`;
+  let body='<tbody>';
+  state.rows.forEach(row=>{
+    body+=`<tr><td class="row-label">
+      <div class="row-label-inner">
+        <span class="row-dot" style="background:${COLOR_HEX[row.colorClass]||'#999'}"></span>
+        <span>${escH(row.name)}</span>
+      </div>
+      <button onclick="deleteRow('${row.id}')" style="font-size:10px;background:none;border:1px solid rgba(196,92,92,.3);color:#c45c5c;cursor:pointer;padding:1px 5px;border-radius:2px;margin-top:5px;display:block;">削除</button>
+    </td>`;
+    state.groups.forEach((g,gi)=>{
+      g.cols.forEach((col,ci)=>{
+        const tasks=row.cells[col.id]||[];
+        body+=`<td class="cell${ci===0?' group-start':''}">
+          <div class="tasks-wrap">${tasks.map(t=>renderCard(t,row.id,col.id,g.colorClass)).join('')}</div>
+          <div class="add-wrap">
+            <input class="add-input" id="inp-${row.id}-${col.id}" placeholder="追加..." onkeydown="if(event.key==='Enter')addTask('${row.id}','${col.id}')">
+            <button class="add-btn" onclick="addTask('${row.id}','${col.id}')">＋</button>
+          </div>
+        </td>`;
+      });
+    });
+    body+=`</tr>`;
+  });
+  body+=`</tbody>`;
+  tbl.innerHTML=`<thead>${groupRow}${subRow}</thead>${body}`;
+}
+
+/* ── CARD ── */
+function renderCard(t,rowId,colId,colorClass){
+  const dc=dlClass(t.deadline,t.status),dl=dlLabel(t.deadline,t.status);
+  const isDone=t.status==='posted';
+  return `
+  <div class="task-card" id="card-${t.id}" style="border-left:3px solid ${COLOR_HEX[colorClass]||'#ccc'}">
+    <div class="task-top" onclick="toggleCard('${t.id}')">
+      <span class="task-status-dot s-${t.status}"></span>
+      <span class="task-title${isDone?' done-text':''}">${escH(t.title)}</span>
+      ${dl?`<span class="deadline-badge ${dc}">${dl}</span>`:''}
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-detail">
+      <div class="detail-row">
+        <span class="detail-label">ステータス</span>
+        <select class="detail-select" onchange="updateTask('${rowId}','${colId}','${t.id}','status',this.value)">
+          ${STATUS_ORDER.map(s=>`<option value="${s}"${t.status===s?' selected':''}>${STATUS_LABELS[s]}</option>`).join('')}
+        </select>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">投稿期限</span>
+        <input type="date" class="detail-input" value="${t.deadline||''}" onchange="updateTask('${rowId}','${colId}','${t.id}','deadline',this.value)">
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">担当者</span>
+        <input type="text" class="detail-input" placeholder="名前を入力" value="${escH(t.assignee||'')}" oninput="updateTask('${rowId}','${colId}','${t.id}','assignee',this.value)">
+      </div>
+      <textarea class="detail-memo" placeholder="メモ・キャプション案など..." oninput="updateTask('${rowId}','${colId}','${t.id}','memo',this.value)">${escH(t.memo||'')}</textarea>
+      <button class="task-del-btn" onclick="deleteTask('${rowId}','${colId}','${t.id}')">このアイデアを削除</button>
+    </div>
+  </div>`;
+}
+function toggleCard(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+
+/* ── TASK OPS ── */
+function addTask(rowId,colId){
+  const inp=document.getElementById(`inp-${rowId}-${colId}`);
+  const val=inp.value.trim();if(!val)return;
+  const row=state.rows.find(r=>r.id===rowId);
+  if(!row.cells[colId])row.cells[colId]=[];
+  row.cells[colId].push({id:uid(),title:val,status:'todo',deadline:'',assignee:'',memo:''});
+  inp.value='';render();toast('追加しました');
+}
+function updateTask(rowId,colId,taskId,field,value){
+  const row=state.rows.find(r=>r.id===rowId);
+  const task=(row.cells[colId]||[]).find(t=>t.id===taskId);
+  if(!task)return;task[field]=value;
+  renderStats();scheduleSave();
+  const card=document.getElementById('card-'+taskId);
+  if(!card)return;
+  const dot=card.querySelector('.task-status-dot');
+  const te=card.querySelector('.task-title');
+  const badge=card.querySelector('.deadline-badge');
+  const isDone=task.status==='posted';
+  if(dot)dot.className=`task-status-dot s-${task.status}`;
+  if(te)te.className=`task-title${isDone?' done-text':''}`;
+  const dc=dlClass(task.deadline,task.status),dl=dlLabel(task.deadline,task.status);
+  if(badge){if(dl){badge.textContent=dl;badge.className=`deadline-badge ${dc}`;badge.style.display='';}else badge.style.display='none';}
+  else if(dl){const nb=document.createElement('span');nb.className=`deadline-badge ${dc}`;nb.textContent=dl;card.querySelector('.task-top').insertBefore(nb,card.querySelector('.task-arrow'));}
+}
+function deleteTask(rowId,colId,taskId){
+  const row=state.rows.find(r=>r.id===rowId);
+  row.cells[colId]=(row.cells[colId]||[]).filter(t=>t.id!==taskId);
+  render();
+}
+
+/* ── GROUP / COL OPS ── */
+let _pendingGroupId=null,_selectedGrpColor=PALETTE[0].key,_selectedRowColor=PALETTE[0].key;
+
+function buildColorGrid(containerId,previewId,varName){
+  const el=document.getElementById(containerId);
+  el.innerHTML=PALETTE.map(p=>`
+    <div class="color-swatch${(varName==='grp'?_selectedGrpColor:_selectedRowColor)===p.key?' selected':''}"
+      style="background:${p.hex}" title="${p.label}"
+      onclick="selectColor('${containerId}','${previewId}','${varName}','${p.key}','${p.hex}')">
+      <span style="font-size:8px;opacity:.85">${p.label}</span>
+    </div>`).join('');
+  document.getElementById(previewId).style.background=COLOR_HEX[varName==='grp'?_selectedGrpColor:_selectedRowColor]||'#999';
+}
+function selectColor(gridId,previewId,varName,key,hex){
+  if(varName==='grp')_selectedGrpColor=key; else _selectedRowColor=key;
+  document.querySelectorAll(`#${gridId} .color-swatch`).forEach(el=>el.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  document.getElementById(previewId).style.background=hex;
+}
+
+function openAddGroupModal(){
+  _selectedGrpColor=PALETTE[0].key;
+  document.getElementById('grpName').value='';document.getElementById('grpFirstSub').value='';
+  buildColorGrid('grpColorGrid','grpColorPreview','grp');
+  document.getElementById('groupModal').classList.add('open');
+  setTimeout(()=>document.getElementById('grpName').focus(),50);
+}
+function addGroup(){
+  const name=document.getElementById('grpName').value.trim();
+  const firstSub=document.getElementById('grpFirstSub').value.trim();
+  if(!name||!firstSub){toast('グループ名とカテゴリ名を入力してください');return;}
+  const gid=uid(),cid=uid();
+  state.groups.push({id:gid,name,colorClass:_selectedGrpColor,cols:[{id:cid,name:firstSub}]});
+  state.rows.forEach(r=>{r.cells[cid]=[];});
+  closeModals();render();toast(`「${name}」を追加しました`);
+}
+function deleteGroup(gid){
+  const g=state.groups.find(x=>x.id===gid);
+  if(!g||!confirm(`「${g.name}」グループを削除しますか？`))return;
+  const colIds=g.cols.map(c=>c.id);
+  state.groups=state.groups.filter(x=>x.id!==gid);
+  state.rows.forEach(r=>colIds.forEach(cid=>delete r.cells[cid]));
+  render();
+}
+function openAddSubColModal(groupId){
+  _pendingGroupId=groupId;
+  const g=state.groups.find(x=>x.id===groupId);
+  document.getElementById('subColModalTitle').textContent=`「${g.name}」にカテゴリを追加`;
+  document.getElementById('subColName').value='';
+  document.getElementById('subColModal').classList.add('open');
+  setTimeout(()=>document.getElementById('subColName').focus(),50);
+}
+function addSubCol(){
+  const name=document.getElementById('subColName').value.trim();
+  if(!name){toast('カテゴリ名を入力してください');return;}
+  const g=state.groups.find(x=>x.id===_pendingGroupId);
+  const cid=uid();g.cols.push({id:cid,name});
+  state.rows.forEach(r=>{r.cells[cid]=[];});
+  closeModals();render();toast(`「${name}」を追加しました`);
+}
+function deleteSubCol(groupId,colId){
+  const g=state.groups.find(x=>x.id===groupId);
+  if(!g)return;
+  const col=g.cols.find(c=>c.id===colId);
+  if(g.cols.length<=1){toast('最低1つのカテゴリが必要です');return;}
+  if(!confirm(`「${col.name}」を削除しますか？`))return;
+  g.cols=g.cols.filter(c=>c.id!==colId);
+  state.rows.forEach(r=>delete r.cells[colId]);render();
+}
+function openAddRowModal(){
+  _selectedRowColor=PALETTE[0].key;
+  document.getElementById('rowName').value='';
+  buildColorGrid('rowColorGrid','rowColorPreview','row');
+  document.getElementById('rowModal').classList.add('open');
+  setTimeout(()=>document.getElementById('rowName').focus(),50);
+}
+function addRow(){
+  const name=document.getElementById('rowName').value.trim();
+  if(!name)return;
+  const id=uid(),cells={};
+  allCols().forEach(c=>{cells[c.id]=[];});
+  state.rows.push({id,name,colorClass:_selectedRowColor,cells});
+  closeModals();render();toast('テーマを追加しました');
+}
+function deleteRow(rowId){
+  if(!confirm('このテーマを削除しますか？'))return;
+  state.rows=state.rows.filter(r=>r.id!==rowId);render();
+}
+function closeModals(){document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('open'));}
+
+/* ── TASK LIST ── */
+function renderTaskList(){
+  const fgEl=document.getElementById('filterGroup'),fcEl=document.getElementById('filterCol');
+  const curGrp=fgEl.value,curCol=fcEl.value;
+  fgEl.innerHTML='<option value="">全グループ</option>'+state.groups.map(g=>`<option value="${g.id}"${g.id===curGrp?' selected':''}>${escH(g.name)}</option>`).join('');
+  fcEl.innerHTML='<option value="">全カテゴリ</option>'+allCols().map(c=>`<option value="${c.id}"${c.id===curCol?' selected':''}>${escH(c.groupName+' › '+c.name)}</option>`).join('');
+  const fStatus=document.getElementById('filterStatus').value;
+  const fGroup=document.getElementById('filterGroup').value;
+  const fCol=document.getElementById('filterCol').value;
+  const fUrg=document.getElementById('filterUrgency').value;
+  const sortBy=document.getElementById('sortBy').value;
+  let tasks=allTasks();
+  if(fStatus)tasks=tasks.filter(t=>t.status===fStatus);
+  if(fGroup)tasks=tasks.filter(t=>t.groupId===fGroup);
+  if(fCol)tasks=tasks.filter(t=>t.colId===fCol);
+  if(fUrg)tasks=tasks.filter(t=>urgencyOf(t)===fUrg);
+  if(sortBy==='deadline')tasks.sort((a,b)=>{if(!a.deadline&&!b.deadline)return 0;if(!a.deadline)return 1;if(!b.deadline)return-1;return a.deadline.localeCompare(b.deadline);});
+  else if(sortBy==='status')tasks.sort((a,b)=>STATUS_ORDER.indexOf(a.status)-STATUS_ORDER.indexOf(b.status));
+  else if(sortBy==='group')tasks.sort((a,b)=>a.groupName.localeCompare(b.groupName));
+  const el=document.getElementById('taskListBody');
+  if(!tasks.length){el.innerHTML='<p style="text-align:center;color:var(--muted);padding:36px;font-size:13px;">該当するタスクがありません</p>';return;}
+  el.innerHTML=tasks.map(t=>{
+    const dc=dlClass(t.deadline,t.status),dl=dlLabel(t.deadline,t.status);
+    const isDone=t.status==='posted';
+    return `<div class="tl-card" style="border-left:3px solid ${COLOR_HEX[t.colorClass]||'#ccc'}">
+      <div class="tl-left">
+        <div class="tl-title${isDone?' done-text':''}">${escH(t.title)}</div>
+        <div class="tl-meta">
+          <span>📁 ${escH(t.groupName)} › ${escH(t.colName)}</span>
+          <span>🏷 ${escH(t.rowName)}</span>
+          ${t.assignee?`<span>👤 ${escH(t.assignee)}</span>`:''}
+          ${dl?`<span class="deadline-badge ${dc}">${dl}</span>`:''}
+        </div>
+        ${t.memo?`<div class="tl-memo">${escH(t.memo)}</div>`:''}
+      </div>
+      <div class="tl-right"><span class="status-pill sp-${t.status}">${STATUS_LABELS[t.status]}</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════
+   WEEKLY VIEW — 毎週日曜始まり
+══════════════════════════════════════════════ */
+// Get Sunday of the week containing the given date
+function getSunday(date){
+  const d=new Date(date);
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()-d.getDay()); // Sunday=0
+  return d;
+}
+let _weekStart=getSunday(new Date());
+
+function weekPrev(){_weekStart=new Date(_weekStart);_weekStart.setDate(_weekStart.getDate()-7);renderWeekly();}
+function weekNext(){_weekStart=new Date(_weekStart);_weekStart.setDate(_weekStart.getDate()+7);renderWeekly();}
+
+function fmt(d){return`${d.getMonth()+1}/${d.getDate()}`;}
+function fmtFull(d){return`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;}
+
+function renderWeekly(){
+  const sun=new Date(_weekStart);
+  const sat=new Date(sun);sat.setDate(sat.getDate()+6);
+  document.getElementById('weeklyLabel').textContent=`${fmtFull(sun)} 〜 ${fmtFull(sat)}（日〜土）`;
+  const today=new Date();today.setHours(0,0,0,0);
+
+  const tasks=allTasks();
+  const days=[];
+  for(let i=0;i<7;i++){const d=new Date(sun);d.setDate(d.getDate()+i);days.push(d);}
+
+  const byDay=days.map(d=>{
+    const ds=d.toISOString().slice(0,10);
+    return tasks.filter(t=>t.deadline===ds);
+  });
+
+  const weekTasks=byDay.flat();
+  const totalPosted=weekTasks.filter(t=>t.status==='posted').length;
+  const totalWip=weekTasks.filter(t=>t.status==='wip').length;
+  const totalTodo=weekTasks.filter(t=>t.status==='todo').length;
+  const totalAll=weekTasks.length;
+  const weekNames=['日','月','火','水','木','金','土'];
+
+  // group breakdown for the week
+  const grpBreakdown=state.groups.map(g=>{
+    const cnt=weekTasks.filter(t=>t.groupId===g.id).length;
+    const hex=COLOR_HEX[g.colorClass]||'#999';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--warm-mid);font-size:11px;">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${hex};margin-right:6px;vertical-align:middle"></span>${escH(g.name)}</span>
+      <strong style="color:${cnt?hex:'var(--muted)'}">${cnt}件</strong>
+    </div>`;
+  }).join('');
+
+  // count row
+  const countEl=document.getElementById('weekCountRow');
+  countEl.innerHTML=`
+    <div class="week-count-item"><span class="week-count-num">${totalAll}</span>週合計</div>
+    <div class="week-count-item"><span class="week-count-num" style="color:#b0a898">${totalTodo}</span>未着手</div>
+    <div class="week-count-item"><span class="week-count-num" style="color:#5b7fa6">${totalWip}</span>作成中</div>
+    <div class="week-count-item"><span class="week-count-num" style="color:#7a5c8a">${totalPosted}</span>投稿済</div>
+  `;
+
+  // day columns + group summary side panel
+  const el=document.getElementById('weekSummary');
+  const dayCols=days.map((d,i)=>{
+    const isToday=d.getTime()===today.getTime();
+    const isSun=i===0,isSat=i===6;
+    const dayTasks=byDay[i];
+    const hdrClass=isToday?'today-col':isSun?'sun':isSat?'sat':'';
+    return `<div class="week-day-col">
+      <div class="week-day-hdr ${hdrClass}">${weekNames[i]}<br><span style="font-size:13px;font-weight:700">${fmt(d)}</span><br><span style="font-size:10px;opacity:.8">${dayTasks.length}件</span></div>
+      <div class="week-day-body">
+        ${dayTasks.length?dayTasks.map(t=>{
+          const hex=COLOR_HEX[t.colorClass]||'#999';
+          const statusDot=t.status==='posted'?'✅ ':t.status==='wip'?'✏️ ':'⬜ ';
+          return `<div class="week-task-chip" style="background:${hex}22;border-left:3px solid ${hex};color:${hex}">${statusDot}${escH(t.title)}</div>`;
+        }).join(''):`<div class="week-empty">なし</div>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  // wrapper: 7 day cols + group summary
+  el.outerHTML=`<div id="weekSummary" style="display:grid;grid-template-columns:repeat(7,1fr) 160px;gap:4px;margin-bottom:20px;">
+    ${dayCols}
+    <div style="background:var(--white);border:1px solid var(--warm-mid);border-radius:3px;overflow:hidden;">
+      <div style="padding:6px 8px;background:var(--accent-deep);color:#fff;font-size:11px;font-weight:500;text-align:center;">グループ別</div>
+      <div style="padding:6px 8px;">${grpBreakdown}</div>
+    </div>
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════
+   MONTHLY VIEW — 投稿数の月別サマリー
+══════════════════════════════════════════════ */
+let _monthlyYear=new Date().getFullYear(),_monthlyMonth=new Date().getMonth();
+const MONTH_NAMES=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+
+function monthPrev(){_monthlyMonth--;if(_monthlyMonth<0){_monthlyMonth=11;_monthlyYear--;}renderMonthly();}
+function monthNext(){_monthlyMonth++;if(_monthlyMonth>11){_monthlyMonth=0;_monthlyYear++;}renderMonthly();}
+
+function getWeekNumber(date){
+  // week number within month, Sunday-start
+  const firstSunday=new Date(date.getFullYear(),date.getMonth(),1);
+  firstSunday.setDate(firstSunday.getDate()-firstSunday.getDay());
+  const diff=Math.floor((date-firstSunday)/86400000);
+  return Math.floor(diff/7)+1;
+}
+
+function renderMonthly(){
+  document.getElementById('monthlyMonthLabel').textContent=`${_monthlyYear}年 ${MONTH_NAMES[_monthlyMonth]}`;
+  const tasks=allTasks().filter(t=>t.deadline);
+  const monthTasks=tasks.filter(t=>{
+    const d=new Date(t.deadline);
+    return d.getFullYear()===_monthlyYear&&d.getMonth()===_monthlyMonth;
+  });
+
+  const total=monthTasks.length;
+  const posted=monthTasks.filter(t=>t.status==='posted').length;
+  const wip=monthTasks.filter(t=>t.status==='wip').length;
+  const todo=monthTasks.filter(t=>t.status==='todo').length;
+
+  // by group
+  const byGroup={};
+  state.groups.forEach(g=>{byGroup[g.id]={name:g.name,colorClass:g.colorClass,count:0};});
+  monthTasks.forEach(t=>{if(byGroup[t.groupId])byGroup[t.groupId].count++;});
+
+  // build Sun-start weeks that overlap this month
+  const dim=new Date(_monthlyYear,_monthlyMonth+1,0).getDate();
+  // find first Sunday on or before day 1
+  const firstOfMonth=new Date(_monthlyYear,_monthlyMonth,1);
+  const firstSun=new Date(firstOfMonth);
+  firstSun.setDate(firstSun.getDate()-firstSun.getDay());
+
+  const weeks=[];
+  let cur=new Date(firstSun);
+  while(cur<=new Date(_monthlyYear,_monthlyMonth,dim)){
+    const sun=new Date(cur);
+    const sat=new Date(cur);sat.setDate(sat.getDate()+6);
+    weeks.push({sun,sat,tasks:[]});
+    cur.setDate(cur.getDate()+7);
+  }
+
+  // assign each task to a week
+  monthTasks.forEach(t=>{
+    const d=new Date(t.deadline);d.setHours(0,0,0,0);
+    const w=weeks.find(w=>{
+      const s=new Date(w.sun);s.setHours(0,0,0,0);
+      const e=new Date(w.sat);e.setHours(0,0,0,0);
+      return d>=s&&d<=e;
+    });
+    if(w)w.tasks.push(t);
+  });
+
+  const maxWeek=Math.max(1,...weeks.map(w=>w.tasks.length));
+  const fmtDate=d=>`${d.getMonth()+1}/${d.getDate()}`;
+
+  const groupRows=Object.values(byGroup).filter(g=>g.count>0).map(g=>`
+    <div class="monthly-row">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${COLOR_HEX[g.colorClass]||'#999'};margin-right:5px;vertical-align:middle"></span>${escH(g.name)}</span>
+      <strong>${g.count}件</strong>
+    </div>`).join('');
+
+  // week bars with per-group breakdown tooltip
+  const weekBars=weeks.map((w,i)=>{
+    const postedN=w.tasks.filter(t=>t.status==='posted').length;
+    const wipN=w.tasks.filter(t=>t.status==='wip').length;
+    const todoN=w.tasks.filter(t=>t.status==='todo').length;
+    const pct=Math.round(w.tasks.length/maxWeek*100);
+    const sunStr=fmtDate(w.sun),satStr=fmtDate(w.sat);
+    // per-group mini pills
+    const grpPills=state.groups.map(g=>{
+      const cnt=w.tasks.filter(t=>t.groupId===g.id).length;
+      if(!cnt)return'';
+      return`<span style="font-size:9px;padding:1px 5px;border-radius:10px;background:${COLOR_HEX[g.colorClass]}22;color:${COLOR_HEX[g.colorClass]};border:1px solid ${COLOR_HEX[g.colorClass]}44;margin-right:3px">${escH(g.name)} ${cnt}</span>`;
+    }).join('');
+    return`
+    <div style="background:var(--white);border:1px solid var(--warm-mid);border-radius:4px;padding:10px 12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div>
+          <span style="font-family:'Noto Serif JP',serif;font-size:13px;font-weight:600;color:var(--accent-deep)">第${i+1}週</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:6px">${sunStr}（日）〜 ${satStr}（土）</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:10px;color:#b0a898">未着手 ${todoN}</span>
+          <span style="font-size:10px;color:#5b7fa6">作成中 ${wipN}</span>
+          <span style="font-size:10px;color:#7a5c8a">投稿済 ${postedN}</span>
+          <span style="font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;color:var(--accent-deep)">${w.tasks.length}<span style="font-size:11px;font-weight:400;color:var(--muted)">件</span></span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+        <div style="flex:1;height:8px;background:var(--warm-mid);border-radius:4px;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:var(--accent);border-radius:4px;transition:width .4s"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:2px;">${grpPills||'<span style="font-size:10px;color:var(--muted)">予定なし</span>'}</div>
+    </div>`;
+  }).join('');
+
+  // cumulative monthly progress bar
+  const progressPct=total>0?Math.round(posted/total*100):0;
+  const accentHex=COLOR_HEX['gh-slate']||'#4a5568';
+
+  document.getElementById('monthlyGrid').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+      <!-- 月合計カード -->
+      <div class="monthly-card">
+        <div class="monthly-card-hdr" style="background:${accentHex}">
+          <span>${_monthlyYear}年 ${MONTH_NAMES[_monthlyMonth]}　合計</span>
+          <span class="monthly-card-count">${total}件</span>
+        </div>
+        <div class="monthly-card-body">
+          <div class="monthly-row"><span>📌 未着手</span><strong>${todo}件</strong></div>
+          <div class="monthly-row"><span>✏️ 作成中</span><strong>${wip}件</strong></div>
+          <div class="monthly-row"><span>✅ 投稿済</span><strong>${posted}件</strong></div>
+          <div style="margin-top:10px;">
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;">投稿完了率</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="flex:1;height:8px;background:var(--warm-mid);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:${progressPct}%;background:#7a5c8a;border-radius:4px;"></div>
+              </div>
+              <span style="font-size:12px;font-weight:600;color:#7a5c8a">${progressPct}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- グループ別カード -->
+      <div class="monthly-card">
+        <div class="monthly-card-hdr" style="background:var(--accent-deep)">
+          <span>グループ別　内訳</span>
+          <span class="monthly-card-count" style="font-size:13px">📊</span>
+        </div>
+        <div class="monthly-card-body">
+          ${groupRows||'<div style="font-size:11px;color:var(--muted);padding:8px 0">期限設定のある投稿がありません</div>'}
+        </div>
+      </div>
+    </div>
+    <!-- 週別詳細 -->
+    <div style="font-family:'Noto Serif JP',serif;font-size:14px;font-weight:600;color:var(--accent-deep);margin-bottom:10px;padding-left:2px;">
+      週別内訳　<span style="font-size:11px;font-weight:400;color:var(--muted);font-family:'Noto Sans JP',sans-serif">（日曜始まり・土曜終わり）</span>
+    </div>
+    ${weekBars||'<div style="font-size:12px;color:var(--muted)">期限設定のある投稿がありません</div>'}
+  `;
+}
+
+/* ══════════════════════════════════════════════
+   CALENDAR VIEW
+══════════════════════════════════════════════ */
+let calY=new Date().getFullYear(),calM=new Date().getMonth();
+function calPrev(){calM--;if(calM<0){calM=11;calY--;}renderCalendar();}
+function calNext(){calM++;if(calM>11){calM=0;calY++;}renderCalendar();}
+function renderCalendar(){
+  document.getElementById('calMonthLabel').textContent=`${calY}年 ${MONTH_NAMES[calM]}`;
+  const today=new Date();today.setHours(0,0,0,0);
+  const firstDay=new Date(calY,calM,1).getDay();
+  const dim=new Date(calY,calM+1,0).getDate();
+  const byDate={};
+  allTasks().forEach(t=>{
+    if(!t.deadline)return;
+    const d=new Date(t.deadline);
+    if(d.getFullYear()===calY&&d.getMonth()===calM){
+      const k=d.getDate();if(!byDate[k])byDate[k]=[];byDate[k].push(t);
+    }
+  });
+  // count posted tasks per week for badge
+  const weekPosted={};
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(calY,calM,d);
+    if(dt.getDay()===0){// Sunday
+      let cnt=0;
+      for(let dd=d;dd<d+7&&dd<=dim;dd++) cnt+=(byDate[dd]||[]).filter(t=>t.status==='posted').length;
+      weekPosted[d]=cnt;
+    }
+  }
+  const bgMap={'dl-urgent':'rgba(196,92,92,.18)','dl-warn':'rgba(212,136,42,.18)','dl-ok':'rgba(74,124,89,.12)','dl-done':'rgba(122,92,138,.12)','':'rgba(74,124,89,.08)'};
+  const colMap={'dl-urgent':'#c45c5c','dl-warn':'#d4882a','dl-ok':'#4a7c59','dl-done':'#7a5c8a','':'#9c8f7d'};
+  const wk=['日','月','火','水','木','金','土'];
+  let html=wk.map((w,i)=>`<div class="cal-weekday${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('');
+  for(let i=0;i<firstDay;i++)html+=`<div class="cal-day other-month"></div>`;
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(calY,calM,d);dt.setHours(0,0,0,0);
+    const dow=(firstDay+d-1)%7;
+    const isToday=dt.getTime()===today.getTime();
+    const isSun=dow===0,isSat=dow===6;
+    const tasks=byDate[d]||[];
+    const weekBadge=isSun&&weekPosted[d]!==undefined?`<span class="week-count-badge">${weekPosted[d]}投稿済</span>`:'';
+    html+=`<div class="cal-day${isToday?' today':''}${isSun?' week-start sun-col':isSat?' sat-col':''}">
+      <div class="cal-day-num">${d}${weekBadge}</div>
+      ${tasks.slice(0,3).map(t=>{const dc=dlClass(t.deadline,t.status);return`<span class="cal-task-dot" style="background:${bgMap[dc]};color:${colMap[dc]}" title="${escH(t.title)}">${escH(t.title)}</span>`;}).join('')}
+      ${tasks.length>3?`<span style="font-size:9px;color:var(--muted)">+${tasks.length-3}件</span>`:''}
+    </div>`;
+  }
+  const trail=(firstDay+dim)%7;
+  for(let i=0;i<(trail===0?0:7-trail);i++)html+=`<div class="cal-day other-month"></div>`;
+  document.getElementById('calGrid').innerHTML=html;
+}
+
+/* ── TABS ── */
+let currentTab='matrix';
+function switchTab(tab){
+  currentTab=tab;
+  ['matrixView','taskListView','weeklyView','monthlyView','calendarView'].forEach(id=>{
+    document.getElementById(id).style.display='none';
+  });
+  const map={matrix:'matrixView',tasklist:'taskListView',weekly:'weeklyView',monthly:'monthlyView',calendar:'calendarView'};
+  document.getElementById(map[tab]).style.display='';
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['matrix','tasklist','weekly','monthly','calendar'][i]===tab);
+  });
+  if(tab==='tasklist')renderTaskList();
+  if(tab==='weekly')renderWeekly();
+  if(tab==='monthly')renderMonthly();
+  if(tab==='calendar')renderCalendar();
+}
+
+/* ── RENDER ALL ── */
+function render(){
+  renderLegend();renderStats();renderTable();
+  if(currentTab==='tasklist')renderTaskList();
+  if(currentTab==='weekly')renderWeekly();
+  if(currentTab==='monthly')renderMonthly();
+  if(currentTab==='calendar')renderCalendar();
+  scheduleSave();
+}
+
+/* ── AUTO-SAVE ── */
+const STORAGE_KEY='mikaikan_sns_matrix_v3';
+let _saveTimer=null;
+function saveToLocal(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    const now=new Date();
+    const ts=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    const ind=document.getElementById('saveIndicator');
+    if(ind)ind.innerHTML=`✅ 自動保存済み &nbsp;${ts}`;
+  }catch(e){
+    const ind=document.getElementById('saveIndicator');
+    if(ind)ind.textContent='⚠ 保存に失敗しました';
+  }
+}
+function scheduleSave(){
+  clearTimeout(_saveTimer);
+  const ind=document.getElementById('saveIndicator');
+  if(ind)ind.textContent='💾 保存中...';
+  _saveTimer=setTimeout(saveToLocal,600);
+}
+function loadFromLocal(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY)
+      ||localStorage.getItem('mikaikan_sns_matrix_v2')
+      ||localStorage.getItem('mikaikan_sns_matrix_v1');
+    if(!raw)return false;
+    state=migrateState(JSON.parse(raw));
+    return true;
+  }catch(e){return false;}
+}
+function confirmReset(){
+  if(!confirm('すべてのデータを初期状態に戻しますか？\nこの操作は元に戻せません。'))return;
+  ['mikaikan_sns_matrix_v3','mikaikan_sns_matrix_v2','mikaikan_sns_matrix_v1'].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+
+/* ── EXPORT / IMPORT ── */
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mikaikan_sns_matrix.json';a.click();
+  toast('JSONをエクスポートしました');
+}
+function importJSON(){document.getElementById('importFile').click();}
+function handleImport(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{state=migrateState(JSON.parse(ev.target.result));render();toast('データを読み込みました');}
+    catch{alert('JSONの読み込みに失敗しました');}
+  };
+  reader.readAsText(file);e.target.value='';
+}
+
+/* ── TOAST ── */
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+document.querySelectorAll('.modal-bg').forEach(bg=>{
+  bg.addEventListener('click',e=>{if(e.target===bg)closeModals();});
+});
+
+/* ── INIT ── */
+const loaded=loadFromLocal();
+if(loaded){const ind=document.getElementById('saveIndicator');if(ind)ind.textContent='📂 保存データを読み込みました';}
+render();
+</script>
+</body>
+</html>
